@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>危機解密：投訴拆彈指南 (完整終極版)</title>
+    <style>
+        /* --- 核心風格：拆彈專家 (Dark/Tech) --- */
+        :root {
+            --bg-dark: #0b0c10;
+            --panel-bg: #1f2833;
+            --accent-cyan: #66fcf1;
+            --accent-grey: #c5c6c7;
+            --danger-red: #ff4d4d;
+            --warning-yellow: #ffcc00;
+            --safe-green: #45a29e;
+            --mistake-purple: #ae38ff;
+            --modal-bg: #151b24;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "Heiti TC", sans-serif;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 50%, #1f2833 0%, #0b0c10 100%);
+            color: var(--accent-grey);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(31, 40, 51, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(102, 252, 241, 0.1);
+            border: 1px solid #333;
+            position: relative;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin: 10px 0 5px 0;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(102, 252, 241, 0.6);
+        }
+
+        p.subtitle { 
+            text-align: center; 
+            color: #888; 
+            margin-bottom: 40px; 
+            font-size: 1em;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+
+        /* --- 第一頁：置中選擇區 --- */
+        #step1-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-options-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .bomb-btn {
+            background: #2a3b4c;
+            border: 2px solid #444;
+            color: #fff;
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bomb-btn:hover { transform: translateY(-10px) scale(1.05); box-shadow: 0 15px 30px rgba(0,0,0,0.5); }
+        
+        .type-taste:hover { border-color: var(--danger-red); box-shadow: 0 0 20px var(--danger-red); }
+        .type-time:hover { border-color: var(--warning-yellow); box-shadow: 0 0 20px var(--warning-yellow); }
+        .type-mistake:hover { border-color: var(--mistake-purple); box-shadow: 0 0 20px var(--mistake-purple); }
+
+        .type-taste .icon-emoji { text-shadow: 0 0 10px rgba(255, 77, 77, 0.5); }
+        .type-time .icon-emoji { text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
+        .type-mistake .icon-emoji { text-shadow: 0 0 10px rgba(174, 56, 255, 0.5); }
+
+        .icon-emoji { font-size: 4em; margin-bottom: 15px; display: block; }
+        .btn-label { font-size: 1.4em; font-weight: bold; }
+
+        /* --- Step 2: 情境列表 --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .scenario-btn {
+            background: #2b2b2b;
+            border: 1px solid #555;
+            color: #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+            display: flex; align-items: center; gap: 10px;
+            font-size: 1em;
+        }
+        .scenario-btn:hover { background: #383838; border-color: var(--accent-cyan); transform: translateX(5px);}
+        .scenario-btn.active { background: #383838; border-color: var(--accent-cyan); border-left: 5px solid var(--accent-cyan); }
+
+        /* --- Step 3: 引導手冊 (思考題) --- */
+        .manual-container {
+            display: none;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--accent-cyan);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .learn-step {
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid #555;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+        }
+        .learn-step.step-L { border-color: #3498db; }
+        .learn-step.step-E { border-color: #9b59b6; }
+        .learn-step.step-A { border-color: #e74c3c; }
+        .learn-step.step-R { border-color: #2ecc71; }
+        .learn-step.step-N { border-color: #f1c40f; }
+
+        .step-title { font-weight: bold; margin-bottom: 8px; color: #fff; font-size: 1.1em; display:flex; justify-content: space-between;}
+        
+        .guide-question { color: #ddd; font-style: normal; line-height: 1.6; font-size: 1em; }
+        .guide-prefix { color: var(--accent-cyan); font-weight: bold; margin-right: 5px; display: inline-block; background: rgba(102, 252, 241, 0.1); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; margin-bottom: 5px; }
+
+        /* --- 工具箱與 Modal --- */
+        .toolbox-btn {
+            background: linear-gradient(90deg, #1CB5E0 0%, #000851 100%);
+            border: none; color: white; padding: 12px 35px;
+            border-radius: 30px; cursor: pointer;
+            display: block; margin: 0 auto 30px auto;
+            box-shadow: 0 4px 15px rgba(28, 181, 224, 0.4);
+            font-weight: bold; font-size: 1.1em;
+            transition: transform 0.2s;
+        }
+        .toolbox-btn:hover { transform: scale(1.05); }
+
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9); z-index: 1000;
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: var(--modal-bg); width: 85%; max-width: 900px; max-height: 85vh;
+            border-radius: 15px; border: 1px solid var(--accent-cyan);
+            padding: 40px; overflow-y: auto; position: relative;
+        }
+        .close-btn { position: absolute; top: 20px; right: 25px; font-size: 2.5em; color: #666; cursor: pointer; border:none; background:none;}
+        
+        .vocab-section { margin-bottom: 30px; }
+        .vocab-header { color: var(--accent-cyan); border-bottom: 1px solid #444; padding-bottom: 8px; margin-bottom: 15px; font-size: 1.2em; font-weight:bold;}
+        .tag-container { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tag {
+            background: #2a3b4c; color: #ccc; padding: 8px 15px; border-radius: 6px; font-size: 1em;
+            cursor: pointer; transition: 0.2s; border: 1px solid transparent; display: flex; align-items: center; gap: 8px;
+        }
+        .tag:hover { border-color: var(--accent-cyan); color: #fff; background: #34495e; transform: scale(1.05); }
+        .tag::after { content: '🔊'; font-size: 0.8em; opacity: 0.6; }
+
+        /* 定義卡片樣式 */
+        #definition-card {
+            background: var(--warning-yellow);
+            color: #000;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: left;
+            font-size: 1em;
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3);
+            display: none;
+            animation: slideDown 0.3s ease-out;
+            border-left: 5px solid #d4a017;
+        }
+        #def-word { font-weight: bold; font-size: 1.3em; margin-bottom: 8px; display: block; color: #222; }
+        #def-text { display: block; margin-bottom: 8px; line-height: 1.4; }
+        #def-example { 
+            display: block; 
+            font-style: italic; 
+            color: #444; 
+            background: rgba(255,255,255,0.3); 
+            padding: 8px; 
+            border-radius: 5px; 
+            font-size: 0.95em;
+        }
+        .def-label { font-weight: bold; color: #555; font-size: 0.9em; margin-right: 5px; }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .nav-btn {
+            background: transparent; border: 1px solid #666; color: #888;
+            padding: 5px 15px; border-radius: 4px; cursor: pointer; margin-top: 20px;
+        }
+        .nav-btn:hover { color: #fff; border-color: #fff; }
+
+        .audio-hint {
+            text-align: center;
+            color: #888;
+            margin-bottom: 10px;
+            background: rgba(102, 252, 241, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>💣 危機解密：投訴拆彈指南</h1>
+    <p class="subtitle">LEARN 原則實戰演練系統 | 點擊詞彙聆聽讀音、解釋與例句</p>
+
+    <div id="step1-container">
+        <div class="main-options-wrapper">
+            <button class="bomb-btn type-taste" onclick="selectType('taste')">
+                <span class="icon-emoji">🔴</span>
+                <span class="btn-label">味道/品質地雷</span>
+            </button>
+            <button class="bomb-btn type-time" onclick="selectType('time')">
+                <span class="icon-emoji">⚠️</span>
+                <span class="btn-label">時間延誤炸彈</span>
+            </button>
+            <button class="bomb-btn type-mistake" onclick="selectType('mistake')">
+                <span class="icon-emoji">🔵</span>
+                <span class="btn-label">失誤/特殊引信</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="step2-container" style="display:none;">
+        <button class="nav-btn" onclick="goBack()">⬅ 返回類別選擇</button>
+        <div class="section-header">
+            <span class="step-badge">STEP 2</span>
+            <span class="section-title">鎖定具體情境 (Identify Scenario)</span>
+        </div>
+        <div class="grid-container" id="scenario-list">
+            </div>
+    </div>
+
+    <div id="step3-container" class="manual-container">
+        <h2 style="text-align:center; color:#fff; margin-top:0;">📝 LEARN 拆彈思考手冊</h2>
+        <div style="text-align:center; color:#aaa; margin-bottom:30px;">
+            當前情境：<span id="current-scenario-name" style="color:var(--accent-cyan); font-weight:bold; font-size:1.1em;">...</span>
+        </div>
+
+        <button class="toolbox-btn" onclick="openModal()">🧰 打開急救詞彙工具箱 (含解釋/例句)</button>
+
+        <div class="learn-step step-L">
+            <div class="step-title"><span>👂 Listen (傾聽與確認)</span></div>
+            <div class="guide-question" id="guide-L">...</div>
+        </div>
+
+        <div class="learn-step step-E">
+            <div class="step-title"><span>🤝 Empathize (同理心)</span></div>
+            <div class="guide-question" id="guide-E">...</div>
+        </div>
+
+        <div class="learn-step step-A">
+            <div class="step-title"><span>🙇 Apologize (真誠致歉)</span></div>
+            <div class="guide-question" id="guide-A">...</div>
+        </div>
+
+        <div class="learn-step step-R">
+            <div class="step-title"><span>🛠️ Resolve (解決方案)</span></div>
+            <div class="guide-question" id="guide-R">...</div>
+        </div>
+
+        <div class="learn-step step-N">
+            <div class="step-title"><span>📋 Notify (跟進與檢討)</span></div>
+            <div class="guide-question" id="guide-N">...</div>
+        </div>
+    </div>
+</div>
+
+<div id="vocabModal" class="modal-overlay">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+        <h2 style="text-align:center; color:var(--accent-cyan);">🧰 急救詞彙工具箱</h2>
+        <div class="audio-hint">
+            🔊 點擊任意詞彙，即可聆聽讀音並查看例句
+        </div>
+
+        <div id="definition-card">
+            <span id="def-word">詞彙</span>
+            <span id="def-text"><span class="def-label">[解釋]</span>解釋內容...</span>
+            <span id="def-example"><span class="def-label">[例句]</span>例句內容...</span>
+        </div>
+
+        <div class="vocab-section">
+            <div class="vocab-header">🔴 描述問題 (味道/品質)</div>
+            <div class="tag-container" id="vocab-taste"></div>
+        </div>
+
+        <div class="vocab-section">
+            <div class="vocab-header">⚠️ 描述流程 (時間/延誤)</div>
+            <div class="tag-container" id="vocab-time"></div>
+        </div>
+
+        <div class="vocab-section">
+            <div class="vocab-header">🔵 處理失誤 (特殊情況)</div>
+            <div class="tag-container" id="vocab-mistake"></div>
+        </div>
+
+        <div class="vocab-section">
+            <div class="vocab-header">✨ LEARN 應對萬用詞</div>
+            <div class="tag-container" id="vocab-learn"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- 語音引擎 ---
+    let voices = [];
+    
+    function initVoiceList() {
+        if ('speechSynthesis' in window) {
+            voices = window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                voices = window.speechSynthesis.getVoices();
+            };
+        }
+    }
+    
+    initVoiceList();
+
+    function speak(text) {
+        if (!('speechSynthesis' in window)) {
+            alert("您的瀏覽器不支持語音播放功能。");
+            return;
+        }
+
+        window.speechSynthesis.cancel(); 
+
+        const cleanText = text
+            .replace(/<[^>]*>/g, '')
+            .replace(/\(.*\)/g, '')
+            .replace(/\//g, '或者') 
+            .trim();
+        
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = 'zh-CN'; 
+        utterance.rate = 0.8; 
+
+        if(voices.length === 0) {
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        const zhVoice = voices.find(v => v.lang.includes('zh-CN') || v.lang.includes('zh-TW'));
+        if (zhVoice) {
+            utterance.voice = zhVoice;
+        }
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // --- 資料庫：詞彙、解釋與例句 (完整版) ---
+    const vocab = {
+        taste: [
+            {w: "皮薄完整", d: "外皮薄透且沒有破損。", e: "這籠蝦餃皮薄完整，賣相十分好。"},
+            {w: "酥脆", d: "口感鬆化脆口，咬下有聲音。", e: "這道炸子雞的外皮十分酥脆。"},
+            {w: "軟糯彈牙", d: "質地柔軟且有嚼勁。", e: "鮑魚燉得軟糯彈牙，口感極佳。"},
+            {w: "乾身爽口", d: "乾爽不油膩，口感清爽。", e: "揚州炒飯講究乾身爽口，粒粒分明。"},
+            {w: "嫩滑", d: "肉質細嫩，口感潤滑。", e: "這道清蒸魚肉質嫩滑，火候剛好。"},
+            {w: "陳香", d: "陳年茶葉特有的醇厚香氣。", e: "這壺普洱茶帶有濃郁的陳香。"},
+            {w: "條條分明", d: "麵條根根分開，不沾黏。", e: "乾燒伊麵應該炒得條條分明。"},
+            {w: "酸甜適中", d: "酸味和甜味比例恰到好處。", e: "這咕嚕肉酸甜適中，非常開胃。"},
+            {w: "熱騰騰", d: "剛出鍋，熱氣散發的樣子。", e: "為您送上一碗熱騰騰的燉湯。"},
+            {w: "鮮甜", d: "食材新鮮，帶有自然的甜味。", e: "這蝦肉非常鮮甜，口感很好。"},
+            {w: "不合標準", d: "未達到餐廳規定的品質要求。", e: "這道菜溫度不夠，確實不合標準。"},
+            {w: "影響口感", d: "讓吃起來的感覺變差。", e: "蝦餃皮破了，確實會影響口感。"},
+            {w: "膩口", d: "油脂過多，讓人感到不舒服。", e: "炒飯油太多會讓人覺得膩口。"},
+            {w: "有渣", d: "纖維太粗，難以咀嚼吞嚥。", e: "青菜太老有渣，影響用餐體驗。"},
+            {w: "有腥味", d: "海鮮處理不當留下的難聞氣味。", e: "若蒸魚有腥味，我們會馬上重做。"},
+            {w: "夾生", d: "食物外熟內生，未完全煮熟。", e: "這飯有點夾生，請廚房重煮。"},
+            {w: "未熟", d: "完全沒有煮熟，可能帶有血水。", e: "排骨未熟涉及衛生，我馬上撤走。"},
+            {w: "血水", d: "肉類未煮熟流出的紅色液體。", e: "骨頭邊緣有血水，確實沒熟透。"},
+            {w: "霉味", d: "變質或受潮產生的難聞氣味。", e: "茶葉受潮產生霉味，我幫您更換。"}
+        ],
+        time: [
+            {w: "工序", d: "製作食物的步驟和程序。", e: "這道菜工序繁複，需要多一點時間。"},
+            {w: "裝盤", d: "將煮好的菜餚美觀地擺放在盤子裡。", e: "大廚正在進行最後裝盤，馬上就好。"},
+            {w: "優先處理", d: "比其他訂單更早進行製作。", e: "我已請廚房優先處理您的補單。"},
+            {w: "協調", d: "安排溝通，配合各方進度。", e: "我會跟廚房協調出菜節奏。"},
+            {w: "節奏", d: "上菜的速度和頻率。", e: "我們會控制上菜節奏，讓您慢慢享用。"},
+            {w: "疏忽", d: "因粗心大意而犯錯。", e: "這是我們下單時的疏忽，非常抱歉。"},
+            {w: "遺漏", d: "忘記做某事或漏掉某個項目。", e: "剛才遺漏了您的甜品，馬上補上。"},
+            {w: "檢討", d: "查出錯誤原因並進行改進。", e: "我們會檢討出菜流程，避免再發生。"},
+            {w: "墊墊肚子", d: "吃點小東西暫時充飢。", e: "先送上小食給各位墊墊肚子。"},
+            {w: "無止盡的等待", d: "等了很久，感覺看不到盡頭。", e: "讓您無止盡的等待，真的不好意思。"},
+            {w: "分秒必爭", d: "時間緊迫，一秒都不能浪費。", e: "明白您趕時間，我們分秒必爭為您上菜。"},
+            {w: "目標時間", d: "預計完成任務的時間點。", e: "我們的目標時間是在10分鐘內上齊。"},
+            {w: "預先印單", d: "提早印出帳單，節省結帳時間。", e: "我已預先印單，方便您隨時結帳。"}
+        ],
+        mistake: [
+            {w: "嚴重疏忽", d: "極大的工作失誤，後果嚴重。", e: "這是嚴重疏忽，我代表餐廳致歉。"},
+            {w: "涉及健康", d: "關乎客人的身體狀況和安全。", e: "這涉及健康安全，我們高度重視。"},
+            {w: "生命安全", d: "會威脅到客人的性命。", e: "食物過敏關乎生命安全，不能馬虎。"},
+            {w: "信仰", d: "宗教或個人的堅定信念。", e: "我們絕對尊重客人的宗教信仰。"},
+            {w: "更換", d: "換成另一個。", e: "我馬上為您更換一道新菜。"},
+            {w: "免單", d: "不收該菜品的錢。", e: "為表歉意，這道菜我們免單。"},
+            {w: "不收費", d: "免費提供，不需付錢。", e: "這壺茶是招待的，不收費。"},
+            {w: "親自監督", d: "自己親眼看著過程，確保無誤。", e: "我會親自監督這道菜的製作。"},
+            {w: "專用鍋具", d: "專門分開使用的煮食器具。", e: "我們會用素食專用鍋具為您烹調。"},
+            {w: "系統備註", d: "在電腦系統記錄客人資料。", e: "已在系統備註您不吃蔥。"},
+            {w: "忌口", d: "因身體或信仰不能吃的食物。", e: "請問您有什麼忌口或過敏嗎？"},
+            {w: "過敏", d: "身體對某種食物產生排斥反應。", e: "這道菜含有花生，請問您過敏嗎？"},
+            {w: "撤下", d: "把菜從桌上拿走。", e: "請允許我先把這道菜撤下。"},
+            {w: "補償", d: "彌補客人的損失或不滿。", e: "送上果盤作為小小的補償。"},
+            {w: "面子", d: "客人的尊嚴和體面。", e: "我們會低調處理，顧全您的面子。"},
+            {w: "牙口不好", d: "牙齒咀嚼能力較差。", e: "老人家牙口不好，建議這道燉蛋。"},
+            {w: "低調處理", d: "不張揚地解決問題，避免尷尬。", e: "這件事我們會低調處理，不打擾貴賓。"}
+        ],
+        learn: [
+            {w: "請允許我", d: "禮貌地請求客人同意。", e: "請允許我先去廚房確認一下。"},
+            {w: "拿回廚房確認", d: "將菜品拿回後台檢查品質。", e: "我把這道湯拿回廚房確認溫度。"},
+            {w: "我完全明白", d: "表達高度的理解與認同。", e: "我完全明白您的心情。"},
+            {w: "換位思考", d: "站在對方的立場想問題。", e: "換位思考，我也會感到生氣。"},
+            {w: "感同身受", d: "像自己親身經歷一樣的感受。", e: "對於您的不便，我感同身受。"},
+            {w: "非常抱歉", d: "誠懇地表示對不起。", e: "非常抱歉，讓您久等了。"},
+            {w: "用餐體驗", d: "吃飯過程中的整體感受。", e: "希望能挽回您今天的用餐體驗。"},
+            {w: "再次致歉", d: "再一次說對不起，強調誠意。", e: "對於剛才的失誤，再次致歉。"},
+            {w: "雙重方案", d: "提供兩個解決選擇。", e: "我們提供雙重方案供您選擇。"},
+            {w: "提供選擇", d: "讓客人自己決定解決方式。", e: "我們提供兩個選擇，您看哪個好？"},
+            {w: "招待小食", d: "免費請客人吃點心以示安撫。", e: "先送上招待小食，請慢用。"},
+            {w: "改進措施", d: "改善問題的具體方法。", e: "我們會落實改進措施，提升品質。"},
+            {w: "期待下次光臨", d: "希望客人下次再來。", e: "期待下次光臨，為您提供更好服務。"}
+        ]
+    };
+
+    // --- 資料庫：情境 (全資料) ---
+    const db = {
+        taste: [
+            {
+                name: "蝦餃皮破了",
+                L: "<span class='guide-prefix'>思考引導：</span> 當客人投訴外觀問題時，我應該直接把籠子收走，還是先請示客人？為什麼「徵求許可」這個動作很重要？",
+                E: "<span class='guide-prefix'>思考引導：</span> 蝦餃的品質標準是「皮薄完整」。如果換作是你，吃到破皮漏餡的蝦餃，會覺得這家餐廳專業嗎？口感會受影響嗎？",
+                A: "<span class='guide-prefix'>思考引導：</span> 這明顯是出品疏忽。我該如何針對「讓客人失望」這點表達歉意，而不只是說「對不起」？",
+                R: "<span class='guide-prefix'>思考引導：</span> 補救時，是只把破的夾出來換新的，還是整籠重做才顯得有誠意？有沒有其他口感更紮實的點心（如燒賣）可以推薦作為替代？",
+                N: "<span class='guide-prefix'>思考引導：</span> 這次破皮可能是因為蒸太久或夾取太用力。我該如何提醒廚房或傳菜員，避免下一籠發生同樣悲劇？"
+            },
+            {
+                name: "咕嚕肉太酸",
+                L: "<span class='guide-prefix'>思考引導：</span> 我是否應該先詢問客人的口味偏好（例如平時是否吃酸），還是直接認定是廚房做錯了？",
+                E: "<span class='guide-prefix'>思考引導：</span> 這道菜的標準應該是「酸甜適中」。太酸會如何影響客人的食慾？客人現在是否覺得我們亂做？",
+                A: "<span class='guide-prefix'>思考引導：</span> 如果是調味偏差，我該如何為這個疏忽致歉？",
+                R: "<span class='guide-prefix'>思考引導：</span> 如果客人真的怕酸，除了調整甜度重做，菜單上有沒有口味相反（如鹹鮮味）的菜式可以推薦給他？",
+                N: "<span class='guide-prefix'>思考引導：</span> 為了確保口味穩定，我該建議廚房檢查什麼？（例如量杯或醬汁比例）"
+            },
+            {
+                name: "鮑魚咬不動",
+                L: "<span class='guide-prefix'>思考引導：</span> 我需要先了解具體是哪一顆有問題，還是整盤都硬嗎？該如何禮貌地請客人讓我檢查？",
+                E: "<span class='guide-prefix'>思考引導：</span> 鮑魚的理想口感應該是「軟糯」還是「像橡皮」？花高價卻咬不動，客人心情會如何？",
+                A: "<span class='guide-prefix'>思考引導：</span> 這是食材處理不當，如何表達我們對品質的愧疚？",
+                R: "<span class='guide-prefix'>思考引導：</span> 如果這批鮑魚本身質感偏硬，重做可能無效。這時是否該建議更換口感完全不同（如滑嫩）的食材（例如海參）？",
+                N: "<span class='guide-prefix'>思考引導：</span> 如何加強乾貨發泡或烹飪時間的驗收標準？"
+            },
+            {
+                name: "炒飯太油膩",
+                L: "<span class='guide-prefix'>思考引導：</span> 聽到「太油」，我該如何用眼睛確認盤底的油量？",
+                E: "<span class='guide-prefix'>思考引導：</span> 炒飯講究「乾身爽口」。滿嘴油膩會讓人感到噁心嗎？這符合健康飲食的趨勢嗎？",
+                A: "<span class='guide-prefix'>思考引導：</span> 為出品控制不嚴致歉，表示我們也不希望客人吃得不健康。",
+                R: "<span class='guide-prefix'>思考引導：</span> 客人明顯怕油。除了囑咐廚房少油重炒，有沒有更清淡的炒飯（如蛋白炒飯）可以推薦作為替代？",
+                N: "<span class='guide-prefix'>思考引導：</span> 如何提醒廚房師傅控制下油量？"
+            },
+            {
+                name: "青菜太老/有渣",
+                L: "<span class='guide-prefix'>思考引導：</span> 觀察菜梗的情況，是否真的很粗？",
+                E: "<span class='guide-prefix'>思考引導：</span> 青菜應該是「嫩滑」的。吃到渣會讓客人覺得這家餐廳選材馬虎嗎？",
+                A: "<span class='guide-prefix'>思考引導：</span> 不要推卸給季節或供應商。身為餐廳，我們為何沒有在備菜時挑選好？如何為此致歉？",
+                R: "<span class='guide-prefix'>思考引導：</span> 重做時，如何確保只挑選嫩葉部分？或者，是否推薦另一種口感天生較嫩的蔬菜（如菠菜）？",
+                N: "<span class='guide-prefix'>思考引導：</span> 該如何加強蔬菜進貨和摘菜的驗收標準？"
+            },
+            {
+                name: "炸子雞皮不脆",
+                L: "<span class='guide-prefix'>思考引導：</span> 這是招牌菜，客人期待很高。當招牌菜「翻車」時，我該表現出多大程度的重視？",
+                E: "<span class='guide-prefix'>思考引導：</span> 炸子雞的靈魂就是「皮脆」。皮軟了還能叫炸子雞嗎？客人會不會覺得自己被廣告騙了？",
+                A: "<span class='guide-prefix'>思考引導：</span> 承認出鍋時間控制失誤，不要找藉口說是因為天氣潮濕。",
+                R: "<span class='guide-prefix'>思考引導：</span> 回鍋炸會變老，必須重做。重做時間長，我可以送什麼小食（如核桃）來填補這段等待的空白？",
+                N: "<span class='guide-prefix'>思考引導：</span> 如何檢討出菜流程，確保菜一出鍋就馬上送到客人桌上？"
+            },
+            {
+                name: "排骨未熟/有血水",
+                L: "<span class='guide-prefix'>思考引導：</span> 這涉及「衛生安全」紅線。我能讓這盤菜繼續留在桌上嗎？第一動作是什麼？",
+                E: "<span class='guide-prefix'>思考引導：</span> 吃到生豬肉會讓人感到噁心甚至恐懼嗎？這會如何嚴重打擊客人的食慾？",
+                A: "<span class='guide-prefix'>思考引導：</span> 這是嚴重疏忽。我的道歉語氣應該多嚴肅？是否該主動提出「免單」？",
+                R: "<span class='guide-prefix'>思考引導：</span> 客人可能不敢再吃排骨了。除了重做全熟的，我有什麼製作快且絕對易熟的點心（如鳳爪）可以推薦？",
+                N: "<span class='guide-prefix'>思考引導：</span> 這是食安問題，絕對不能再發生。如何確保廚房嚴格遵守蒸製時間？"
+            },
+            {
+                name: "湯不夠熱",
+                L: "<span class='guide-prefix'>思考引導：</span> 我是否應該親手觸摸湯盅感受溫度？",
+                E: "<span class='guide-prefix'>思考引導：</span> 中式燉湯講究「熱騰騰」。溫吞的湯會如何破壞風味？客人的暖胃需求被滿足了嗎？",
+                A: "<span class='guide-prefix'>思考引導：</span> 為保溫不足致歉，承認這是我們服務流程的疏忽。",
+                R: "<span class='guide-prefix'>思考引導：</span> 把湯拿去微波加熱顯得專業嗎？還是應該直接換一盅剛出爐的？或者推薦熱甜品？",
+                N: "<span class='guide-prefix'>思考引導：</span> 如何檢查出餐口或保溫櫃的設備是否正常？"
+            }
+        ],
+        time: [
+            {
+                name: "片皮鴨久等",
+                L: "<span class='guide-prefix'>思考引導：</span> 當客人催促時，我應該隨口敷衍說「快了」，還是親自去廚房確認具體進度？",
+                E: "<span class='guide-prefix'>思考引導：</span> 餓著肚子看別桌都在吃，這種焦慮和被冷落的感覺是怎樣的？",
+                A: "<span class='guide-prefix'>思考引導：</span> 不要只說不好意思。要如何感謝客人的耐心，並為「讓您久等」致歉？",
+                R: "<span class='guide-prefix'>思考引導：</span> 烤鴨片皮需要時間。在解釋原因後，我能先送上什麼小食（如小菜）讓客人先墊墊肚子，緩解飢餓？",
+                N: "<span class='guide-prefix'>思考引導：</span> 之後如何改善上菜節奏，避免這種斷層？"
+            },
+            {
+                name: "嚴重漏單",
+                L: "<span class='guide-prefix'>思考引導：</span> 系統裡查不到單。我該找藉口說是電腦壞了，還是誠實承認是人為疏忽？",
+                E: "<span class='guide-prefix'>思考引導：</span> 特別是有小孩或老人時，無止盡的空等會造成什麼生理和情緒後果？",
+                A: "<span class='guide-prefix'>思考引導：</span> 誠實承認漏單，不推卸責任。這顯示了我們的擔當。",
+                R: "<span class='guide-prefix'>思考引導：</span> 補單後，這道菜的優先級應該是？（最優先）。這種情況下，是否應該主動「免單」來平息怒火？",
+                N: "<span class='guide-prefix'>思考引導：</span> 如何檢討下單後的覆核流程（Double Check）？"
+            },
+            {
+                name: "趕時間 (看電影/開會)",
+                L: "<span class='guide-prefix'>思考引導：</span> 我需要知道客人的什麼具體資訊（如離店時間），才能精準協助他？",
+                E: "<span class='guide-prefix'>思考引導：</span> 如果因為我們上菜慢而耽誤了客人的重要行程，後果有多嚴重？客人現在有多焦急？",
+                A: "<span class='guide-prefix'>思考引導：</span> 為無法配合客人的節奏致歉。",
+                R: "<span class='guide-prefix'>思考引導：</span> 如何展現效率？可以預先準備好帳單嗎？如何協調廚房加快出菜節奏？",
+                N: "<span class='guide-prefix'>思考引導：</span> 送客時，除了道歉，該說什麼祝福語（如祝會議順利）來緩解緊張氣氛？"
+            },
+            {
+                name: "同桌不同步 (尷尬)",
+                L: "<span class='guide-prefix'>思考引導：</span> 發現客人獨自一人沒東西吃，需要等他開口催嗎？主動發現是否更好？",
+                E: "<span class='guide-prefix'>思考引導：</span> 朋友都吃飽了，只有我看著，這種感覺叫什麼？（尷尬、被邊緣化）",
+                A: "<span class='guide-prefix'>思考引導：</span> 為起菜協調失誤致歉。",
+                R: "<span class='guide-prefix'>思考引導：</span> 除了追單，能不能送個果盤或小點心給全桌，讓大家可以陪他一起吃，化解尷尬？",
+                N: "<span class='guide-prefix'>思考引導：</span> 如何檢討同桌起菜的協調機制？"
+            }
+        ],
+        mistake: [
+            {
+                name: "走蔥仍有蔥",
+                L: "<span class='guide-prefix'>思考引導：</span> 客人強調過不要蔥。我能不能直接把蔥撥掉就好？（味道還在嗎？這尊重客人嗎？）",
+                E: "<span class='guide-prefix'>思考引導：</span> 客人會覺得自己的話被當作耳邊風嗎？這種「不被重視」的感覺如何？",
+                A: "<span class='guide-prefix'>思考引導：</span> 承認備註沒有傳達到位，這是溝通疏忽。",
+                R: "<span class='guide-prefix'>思考引導：</span> 必須完全重做。等待時，有沒有其他本身就沒蔥的菜可以先推薦給他替換？",
+                N: "<span class='guide-prefix'>思考引導：</span> 如何在系統裡永久記錄這個偏好，讓熟客下次不用再講？"
+            },
+            {
+                name: "上錯菜/硬銷",
+                L: "<span class='guide-prefix'>思考引導：</span> 明顯是我們送錯了。我能叫客人「將就吃」嗎？這樣做專業嗎？",
+                E: "<span class='guide-prefix'>思考引導：</span> 被強迫消費自己沒點的菜，感覺是被強迫推銷嗎？",
+                A: "<span class='guide-prefix'>思考引導：</span> 為粗心致歉，表明我們尊重客人的選擇。",
+                R: "<span class='guide-prefix'>思考引導：</span> 標準動作是馬上換回正確的。但如果客人願意吃錯的這道，是否該給予優惠（如半價）或送甜品來感謝他的包容？",
+                N: "<span class='guide-prefix'>思考引導：</span> 如何提醒傳菜員避免再發生這類送錯菜的失誤？"
+            },
+            {
+                name: "嚴重過敏 (如蝦)",
+                L: "<span class='guide-prefix'>思考引導：</span> 這涉及生命安全！第一反應動作是什麼？（撤菜，防止誤食）",
+                E: "<span class='guide-prefix'>思考引導：</span> 客人現在的情緒是生氣還是恐懼？他可能覺得我們在拿他的命開玩笑嗎？",
+                A: "<span class='guide-prefix'>思考引導：</span> 這是極度嚴重的疏忽。需要鄭重致歉，甚至請經理出面。",
+                R: "<span class='guide-prefix'>思考引導：</span> 重做時，如何保證鍋具沒有殘留？是否需要承諾「專用鍋具」或「親自監督」？或者建議更換無風險菜式？",
+                N: "<span class='guide-prefix'>思考引導：</span> 這是最重要的：系統裡該如何醒目標註，警示所有員工？"
+            },
+            {
+                name: "素食沾葷 (信仰)",
+                L: "<span class='guide-prefix'>思考引導：</span> 這涉及信仰原則。該如何處理那盤沾葷的菜？能挑出來就算了嗎？",
+                E: "<span class='guide-prefix'>思考引導：</span> 對於嚴格素食者，這是否構成了一種冒犯或欺騙？",
+                A: "<span class='guide-prefix'>思考引導：</span> 承認對素食標準把關不嚴，尊重客人的信仰。",
+                R: "<span class='guide-prefix'>思考引導：</span> 客人可能對炒鍋沒信心了。是否建議更換不需要炒製的涼拌菜（風險低）？",
+                N: "<span class='guide-prefix'>思考引導：</span> 為了尊重客人的信仰，我們應該在系統裡如何精確備註？"
+            },
+            {
+                name: "針對客群：老人 (牙口不好)",
+                L: "<span class='guide-prefix'>思考引導：</span> 觀察到老人咬不動，要怎麼問才禮貌，不傷及長輩自尊？",
+                E: "<span class='guide-prefix'>思考引導：</span> 如何體貼老人的身體狀況？如果他是你家裡的長輩，你會希望服務員怎麼做？",
+                A: "<span class='guide-prefix'>思考引導：</span> 對菜色介紹不足（未提醒口感）致歉。",
+                R: "<span class='guide-prefix'>思考引導：</span> 建議更換軟爛好嚼的菜色（如豆腐、蒸蛋）。可以贈送什麼溫熱的甜品來表達關懷？",
+                N: "<span class='guide-prefix'>思考引導：</span> 為了給長輩更貼心的服務，我們可以在熟客檔案裡記錄什麼？"
+            },
+            {
+                name: "針對客群：兒童 (怕辣/餓)",
+                L: "<span class='guide-prefix'>思考引導：</span> 當小孩在哭鬧，我該先處理大人的菜還是小孩的？為什麼？",
+                E: "<span class='guide-prefix'>思考引導：</span> 小孩餓不得，也怕辣。父母現在一定很焦慮，如何安撫父母？",
+                A: "<span class='guide-prefix'>思考引導：</span> 承認疏忽了兒童的特殊需求。",
+                R: "<span class='guide-prefix'>思考引導：</span> 優先處理小孩食物。可以用什麼小禮物（貼紙/畫筆/薯條）轉移小孩注意力，讓餐廳恢復安靜？",
+                N: "<span class='guide-prefix'>思考引導：</span> 下次這位帶小孩的客人再來，我們系統裡應該已經有什麼備註了？"
+            }
+        ]
+    };
+
+    // --- 邏輯控制 ---
+    function selectType(type) {
+        document.getElementById('step1-container').style.display = 'none';
+        document.getElementById('step2-container').style.display = 'block';
+        
+        const list = document.getElementById('scenario-list');
+        list.innerHTML = '';
+        
+        db[type].forEach(item => {
+            const btn = document.createElement('div');
+            btn.className = 'scenario-btn';
+            btn.innerHTML = `<span style="font-size:1.2em;">👉</span> <div><strong>${item.name}</strong></div>`;
+            btn.onclick = () => loadManual(item, btn);
+            list.appendChild(btn);
+        });
+    }
+
+    function goBack() {
+        document.getElementById('step1-container').style.display = 'flex'; 
+        document.getElementById('step2-container').style.display = 'none';
+        document.getElementById('step3-container').style.display = 'none';
+        window.speechSynthesis.cancel();
+    }
+
+    function loadManual(item, btnElement) {
+        document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+        btnElement.classList.add('active');
+        
+        const manual = document.getElementById('step3-container');
+        manual.style.display = 'none';
+        setTimeout(() => { manual.style.display = 'block'; }, 10);
+        
+        document.getElementById('current-scenario-name').innerText = item.name;
+        document.getElementById('guide-L').innerHTML = item.L;
+        document.getElementById('guide-E').innerHTML = item.E;
+        document.getElementById('guide-A').innerHTML = item.A;
+        document.getElementById('guide-R').innerHTML = item.R;
+        document.getElementById('guide-N').innerHTML = item.N;
+
+        setTimeout(() => { manual.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+        
+        speak(item.name);
+    }
+
+    // 更新: 點擊詞彙顯示解釋與例句
+    function showDefinition(word, definition, example) {
+        const defCard = document.getElementById('definition-card');
+        const defWord = document.getElementById('def-word');
+        const defText = document.getElementById('def-text');
+        const defExample = document.getElementById('def-example');
+
+        defWord.innerText = word;
+        defText.innerHTML = `<span class="def-label">[解釋]</span>${definition}`;
+        defExample.innerHTML = `<span class="def-label">[例句]</span>${example}`;
+        
+        defCard.style.display = 'block';
+        defCard.classList.remove('slide-down');
+        void defCard.offsetWidth; // trigger reflow
+        defCard.classList.add('slide-down');
+    }
+
+    function initVocab() {
+        const fill = (arr, id) => {
+            const container = document.getElementById(id);
+            arr.forEach(item => {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.innerText = item.w;
+                tag.onclick = () => {
+                    speak(item.w);
+                    showDefinition(item.w, item.d, item.e);
+                };
+                container.appendChild(tag);
+            });
+        };
+        fill(vocab.taste, 'vocab-taste');
+        fill(vocab.time, 'vocab-time');
+        fill(vocab.mistake, 'vocab-mistake');
+        fill(vocab.learn, 'vocab-learn');
+    }
+
+    function openModal() {
+        document.getElementById('vocabModal').style.display = 'flex';
+        // 再次確保語音已加載
+        if(voices.length === 0 && 'speechSynthesis' in window) {
+             voices = window.speechSynthesis.getVoices();
+        }
+    }
+
+    function closeModal() {
+        document.getElementById('vocabModal').style.display = 'none';
+        window.speechSynthesis.cancel();
+        document.getElementById('definition-card').style.display = 'none';
+    }
+
+    // Init
+    initVocab();
+    window.onclick = function(e) { if(e.target == document.getElementById('vocabModal')) closeModal(); }
+
+</script>
+
+</body>
+</html>
